@@ -1,9 +1,19 @@
 
-
-
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
-mcp = FastMCP("My First MCP Connector")
+mcp = FastMCP(
+    "My First MCP Connector",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "my-mcp-server-k11n.vercel.app",
+        ],
+        allowed_origins=[
+            "https://my-mcp-server-k11n.vercel.app",
+        ],
+    ),
+)
 
 
 @mcp.tool()
@@ -24,7 +34,6 @@ def calculate_cgpa(gpas: list[float]) -> float:
     return round(sum(gpas) / len(gpas), 2)
 
 
-# Vercel ASGI application
 app = mcp.streamable_http_app()
 
 
